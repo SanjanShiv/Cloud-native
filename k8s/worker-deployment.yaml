@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloud-worker
+  template:
+    metadata:
+      labels:
+        app: cloud-worker
+    spec:
+      containers:
+      - name: cloud-worker
+        image: ghcr.io/ORG/cloud-worker:latest
+        env:
+        - name: REDIS_ADDR
+          value: "redis:6379"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
